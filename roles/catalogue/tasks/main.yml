@@ -9,3 +9,11 @@
   ansible.builtin.import_role:
     name: common
     tasks_from: nodejs
+
+- name: copy service file
+  ansible.builtin.copy:
+    src: mongo.repo
+    dest: /etc/systemd/system/{{component}}.service
+
+- name: Load Schema
+  ansible.builtin.shell: mongosh --host mongodb-dev.gdevops72.com </app/db/master-data.js
