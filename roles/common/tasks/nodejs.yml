@@ -1,0 +1,30 @@
+#dnf module disable nodejs -y
+#dnf module enable nodejs:20 -y
+#dnf install nodejs unzip -y
+#APP_PREREQ
+#npm install
+#SYSTEMD
+
+- name: disable and enable nodejs
+  ansible.builtin.shell: dnf module disable nodejs -y ; dnf module enable nodejs:20 -y
+
+- name: install nodejs
+  ansible.builtin.dnf:
+    name: nodejs
+    state: installed
+
+- name: load app_prereq
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: app-prereq
+
+- name: Install Node.js NPM dependencies
+  community.general.npm:
+    path: /app
+
+- name: load systemd
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: systemd
+
+
