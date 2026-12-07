@@ -22,9 +22,9 @@
   community.general.npm:
     path: /app
 
-- name: load systemd
+- name: load systemd.yml
   ansible.builtin.import_role:
     name: common
-    tasks_from: systemd
+    tasks_from: systemd.yml
 
 

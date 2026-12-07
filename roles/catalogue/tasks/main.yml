@@ -5,3 +5,7 @@
 #dnf install mongodb-mongosh -y
 #mongosh --host mongodb-dev.gdevops72.com </app/db/master-data.js
 
+- name: load nodejs
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: nodejs

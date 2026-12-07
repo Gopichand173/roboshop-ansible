@@ -1,16 +1,10 @@
-#cp ${component}.service /etc/systemd/system/${component}.service
+#cp ${component}.service /etc/systemd.yml/system/${component}.service
 #useradd roboshop
 #mkdir /app
 #curl -L -o /tmp/${component}.zip https://roboshop-artifacts.s3.amazonaws.com/${component}-v3.zip
 #cd /app
 #unzip /tmp/${component}.zip
 #cd /app
-
-
-- name: copy service file
-  ansible.builtin.copy:
-    src: "${component}.service"
-    dest: /etc/systemd/system/${component}.service
 
 - name: add user
   ansible.builtin.user:
