@@ -13,7 +13,7 @@
 - name: copy service file
   ansible.builtin.copy:
     src: mongo.repo
-    dest: /etc/systemd/system/{{component}}.service
+    dest: /etc/yum.repos.d/mongo.repo
 
 - name: Install mongodb
   ansible.builtin.dnf:

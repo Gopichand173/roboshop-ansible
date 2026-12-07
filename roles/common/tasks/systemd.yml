@@ -5,7 +5,7 @@
 
 - name: start service
   ansible.builtin.systemd_service:
-     enable: true
+     enabled: true
      daemon_reload: true
      state: restarted
      name: "{{ component }}"
