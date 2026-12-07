@@ -10,12 +10,41 @@
 #systemctl enable nginx
 #systemctl restart nginx
 
-- name: Install the ngnix
+- name: Disable nginx default version
+  ansible.builtin.shell: dnf module disable nginx -y
+
+- name: enable ngnix version 1.24
+  ansible.builtin.shell: dnf module enable nginx:1.24 -y
+
+- name: Install ngnix
   ansible.builtin.dnf:
     name: nginx
-    state: latest
+    state: installed
 
 - name: Copy nginx config file
   ansible.builtin.copy:
     src: nginx.conf
     dest: /etc/nginx/nginx.conf
+
+- name: Remove nginx default content
+  ansible.builtin.file:
+    path: /usr/share/nginx/html/*
+    state: absent
+
+- name: create nginx directory
+  ansible.builtin.file:
+    path: /usr/share/nginx/html/*
+    state: directory
+
+- name: Download nginx content
+  ansible.builtin.unarchive:
+    src: https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip
+    dest: /usr/share/nginx/html
+    remote_src: yes
+
+- name: Start nginx
+  ansible.builtin.systemd_service:
+    name: nginx
+    state: restarted
+    enabled: yes
+
