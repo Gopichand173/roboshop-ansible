@@ -8,3 +8,4 @@
      enable: true
      daemon_reload: true
      state: restarted
+     name: "{{ component }}"
