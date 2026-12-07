@@ -4,3 +4,25 @@
 #sed -i -e 's|127.0.0.1|0.0.0.0|' /etc/mongod.conf
 #systemctl enable mongod
 #systemctl start mongod
+
+- name: Copy mongodb repo file
+  ansible.builtin.copy:
+    src: mongo.repo
+    dest: /etc/yum.repos.d/mongo.repo
+
+- name: Install mongodb
+  ansible.builtin.dnf:
+    name: mongodb-org
+    state: installed
+
+- name: Replace listed ip address from 127.0.0.1 to 0.0.0.0
+  ansible.builtin.replace:
+    path: /etc/mongod.conf
+    regexp: '127.0.0.1'
+    replace: '0.0.0.0'
+
+- name: Start mongodb
+  ansible.builtin.systemd_service:
+    name: mongod
+    state: restarted
+    enabled: yes
