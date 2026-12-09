@@ -2,5 +2,5 @@
 - name: load nodejs
   ansible.builtin.import_role:
     name: common
-    tasks: nodejs
+    tasks_from: nodejs
 
