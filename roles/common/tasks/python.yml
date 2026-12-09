@@ -1,0 +1,29 @@
+#  PYTHON() {
+#    dnf install python3 gcc python3-devel unzip -y
+#    APP_PREREQ
+#    pip3 install -r requirements.txt
+#    SYSTEMD
+#  }
+
+- name: install python
+  ansible.builtin.dnf:
+    name:
+      - python3
+      - gcc
+      - python3-devel
+    state: installed
+
+- name: import App preq
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: app_prereq
+
+- name: install dependencies
+  ansible.builtin.shell: pip3 install -r requirements.txt
+  args:
+    chdir: /app
+
+- name: import systemd service
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: systemd
