@@ -19,4 +19,9 @@
 - name: Load Master Data
   ansible.builtin.shell: mysql -h mysql-dev.gdevops72.com -uroot -pRoboShop@1 < /app/db/master-data.sql
 
+- name: import systemD
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: systemd
+
 
