@@ -1,0 +1,10 @@
+- name: download hashicorp repo file
+  ansible.builtin.copy:
+    src: hashicrop.repo
+    dest: /etc/yum.repos.d/hashicorp.repo
+
+- name: Install Vault
+  ansible.builtin.dnf:
+    name: vault
+    state: started
+
