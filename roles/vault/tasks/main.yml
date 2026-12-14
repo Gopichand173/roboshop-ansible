@@ -11,7 +11,7 @@
 - name: Copy vault hcl
   ansible.builtin.copy:
     src: vault.hcl
-    dest: /etc//vault.d/vault.hcl
+    dest: /etc/vault.d/vault.hcl
 
 
 - name: Start Service
