@@ -1,2 +1,2 @@
 - name: Set Prompt
-  anisble.builtin.shell: set-prompt {{ component }}-{{ env }}
+  ansible.builtin.shell: set-prompt {{ component }}-{{ env }}

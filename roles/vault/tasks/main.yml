@@ -1,5 +1,5 @@
 - name: download hashicorp repo file
-  ansible.builtin.copy:
+  ansible.builtin.template:
     src: hashicrop.repo
     dest: /etc/yum.repos.d/hashicorp.repo
 
