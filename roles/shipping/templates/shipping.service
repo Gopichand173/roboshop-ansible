@@ -3,8 +3,8 @@ Description=Shipping Service
 
 [Service]
 User=roboshop
-Environment=CART_ENDPOINT=cart-dev.gdevops72.com:8080
-Environment=DB_HOST=mysql-dev.gdevops72.com
+Environment=CART_ENDPOINT={{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:CART_ENDPOINT', url='http://vault-internal.gdevops72.com:8200', token=token) }}
+Environment=DB_HOST={{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:DB_HOST', url='http://vault-internal.gdevops72.com:8200', token=token) }}
 ExecStart=/bin/java -jar /app/shipping.jar
 SyslogIdentifier=shipping
 

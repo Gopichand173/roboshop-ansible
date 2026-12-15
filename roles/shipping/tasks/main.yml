@@ -11,9 +11,14 @@
 
 - name: Load Schema
   ansible.builtin.shell: mysql -h mysql-dev.gdevops72.com -uroot -pRoboShop@1 < /app/db/schema.sql
+  loop:
+    - schema
+    - app-user
+    - master-data
+
 
 - name: Create app user
-  ansible.builtin.shell: mysql -h mysql-dev.gdevops72.com -uroot -pRoboShop@1 < /app/db/app-user.sql
+  ansible.builtin.shell: mysql -h {{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:DB_HOST', url='http://vault-internal.gdevops72.com:8200', token=token) }} -u{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:DB_USER', url='http://vault-internal.gdevops72.com:8200', token=token) }} -p{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:DB_PASS', url='http://vault-internal.gdevops72.com:8200', token=token) }} < /app/db/{{ item }}.sql
 
 
 - name: Load Master Data

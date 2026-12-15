@@ -16,5 +16,5 @@
     enabled: yes
 
 - name: add user and set permissions
-  ansible.builtin.shell: rabbitmqctl add_user roboshop {{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/rabbitmq:ROOT_PASSWORD', url='http://vault-internal.gdevops72.com:8200', token=token) }}
+  ansible.builtin.shell: rabbitmqctl add_user  {{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/rabbitmq:APP_USER', url='http://vault-internal.gdevops72.com:8200', token=token) }} {{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/rabbitmq:ROOT_PASSWORD', url='http://vault-internal.gdevops72.com:8200', token=token) }}
    ; rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*"
