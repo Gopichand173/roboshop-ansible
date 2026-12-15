@@ -11,4 +11,4 @@
     state: restarted
 
 - name: Set MySQL root password
-  ansible.builtin.shell: mysql_secure_installation --set-root-pass RoboShop@1
+  ansible.builtin.shell: mysql_secure_installation --set-root-pass {{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/mysql:ROOT_PASSWORD', url='http://vault-internal.gdevops72.com:8200', token=token) }}
