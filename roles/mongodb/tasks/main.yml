@@ -6,7 +6,7 @@
 #systemctl start mongod
 
 - name: Copy mongodb repo file
-  ansible.builtin.copy:
+  ansible.builtin.template:
     src: mongo.repo
     dest: /etc/yum.repos.d/mongo.repo
 
