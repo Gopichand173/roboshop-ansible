@@ -19,3 +19,8 @@
   ansible.builtin.dnf:
     name: python3.11-requests
     state: installed
+
+- name: Increase disk size
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: lvm

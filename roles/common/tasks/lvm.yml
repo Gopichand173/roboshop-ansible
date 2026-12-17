@@ -1,11 +1,16 @@
 - name: Increase disk partition size
-  ansible.builtin.shell: growpart /dev/nvme0n1 4
-  ignore_errors: yes
+  ansible.builtin.command: growpart /dev/nvme0n1 4
+  register: growpart
+  changed_when: growpart.rc == 0
+  failed_when: growpart.rc != 0 and 'NOCHANGE' not in growpart.stdout
 
-- name: Update Log Vol Sizes
-  loop: "{{ lvm_disks }}"
+- name: Tell LVM about the new space
+  ansible.builtin.command: pvresize /dev/nvme0n1p4
+  changed_when: false
+
+- name: Increase /var size
   community.general.lvol:
-    vg: "{{ item.vgname }}"
-    lv: "{{ item.lvmname }}"
-    size: "{{ item.size }}"
+    vg: RootVG
+    lv: varVol
+    size: 10g
     resizefs: true
