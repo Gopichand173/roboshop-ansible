@@ -14,3 +14,8 @@
     enabled: yes
     state: started
     name: docker
+
+- name: Install python requests for docker module
+  ansible.builtin.dnf:
+    name: python3.11-requests
+    state: installed
