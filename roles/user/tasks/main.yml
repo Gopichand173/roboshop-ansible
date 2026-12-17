@@ -7,12 +7,13 @@
 - name: Launch Docker Container
   community.docker.docker_container:
     name: user
-    image: public.ecr.aws/w8x4g9h7/roboshop-v3/catalogue
+    image: public.ecr.aws/w8x4g9h7/roboshop-v3/user
     restart_policy: always
     ports:
       - "8080:8080"
     env:
-      MONGO: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/catalogue:MONGO', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
-      MONGO_URL: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/catalogue:MONGO_URL', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+      MONGO: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/user:MONGO', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+      MONGO_URL: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/user:MONGO_URL', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+      REDIS_URL: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/user:REDIS_URL', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
 
 
