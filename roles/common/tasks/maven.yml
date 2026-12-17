@@ -1,11 +1,3 @@
-#  MAVEN(){
-#    dnf install maven unzip -y
-#    APP_PREREQ
-#    mvn clean package
-#    mv target/${component}-1.0.jar ${component}.jar
-#
-#    SYSTEMD
-#  }
 
 - name: install maven
   ansible.builtin.dnf:

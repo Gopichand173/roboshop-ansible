@@ -10,6 +10,21 @@
     name: common
     tasks_from: docker
 
+- name: Launch Docker Container
+  community.docker.docker_container:
+    name: payment
+    image: public.ecr.aws/w8x4g9h7/roboshop-v3/payment
+    restart_policy: always
+    ports:
+      - "8080:8080"
+    env:
+      CART_HOST: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/payment:CART_HOST', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+      AMQP_HOST: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/payment:AMQP_HOST', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+      CART_PORT: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/payment:CART_PORT', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+      USER_PORT: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/payment:USER_PORT', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+      AMQP_USER: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/payment:AMQP_USER', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+      AMQP_PASS: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/payment:AMQP_PASS', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+
 
 
 
