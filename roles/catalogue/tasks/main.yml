@@ -21,3 +21,26 @@
   ansible.builtin.import_role:
     name: common
     tasks_from: docker
+- name: Launch Docker Container
+  community.docker.docker_container:
+    name: catalogue
+    image: public.ecr.aws/w8x4g9h7/roboshop-v3/catalogue
+    restart_policy: always
+    ports:
+      - "8080:8080"
+    env:
+      MONGO: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/catalogue:MONGO', url='http://vault-internal.gdevops72.com:8200', token=token) }}catalogue-dev.gdevops72.com"
+      MONGO_URL: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/catalogue:MONGO_URL', url='http://vault-internal.gdevops72.com:8200', token=token) }}catalogue-dev.gdevops72.com"
+
+- name: Schema Container
+  community.docker.docker_container:
+    name: catalogue
+    image: public.ecr.aws/w8x4g9h7/roboshop-v3/schema-load
+    restart_policy: always
+    ports:
+      - "8080:8080"
+    env:
+      DB_TYPE: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/catalogue:DB_TYPE', url='http://vault-internal.gdevops72.com:8200', token=token) }}catalogue-dev.gdevops72.com"
+      APP_GIT_URL: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/catalogue:APP_GIT_URL', url='http://vault-internal.gdevops72.com:8200', token=token) }}catalogue-dev.gdevops72.com"
+      DB_HOST: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/catalogue:DB_HOST', url='http://vault-internal.gdevops72.com:8200', token=token) }}catalogue-dev.gdevops72.com"
+      SCHEMA_FILE: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/catalogue:SCHEMA_FILE', url='http://vault-internal.gdevops72.com:8200', token=token) }}catalogue-dev.gdevops72.com"
