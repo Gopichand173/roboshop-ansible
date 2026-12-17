@@ -34,20 +34,22 @@
     ports:
       - "8080:8080"
     env:
-      CART_ENDPOINT: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:CART_ENDPOIN', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+      CART_ENDPOINT: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:CART_ENDPOINT', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
       DB_HOST: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:DB_HOST', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
 
 - name: Schema Container
   community.docker.docker_container:
-    name: "shipping-schema- {{ item }}"
+    name: "shipping-schema-{{ item }}"
     image: public.ecr.aws/w8x4g9h7/roboshop-v3/schema-load
+    detach: false
+    cleanup: true
     env:
       DB_TYPE: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:DB_TYPE', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
       APP_GIT_URL: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:APP_GIT_URL', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
       DB_HOST: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:DB_HOST', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
       DB_USER: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:DB_USER', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
       DB_PASS: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:DB_PASS', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
-      SCHEMA_FILE: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:{{ item }}', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+      SCHEMA_FILE: "db/{{ item }}.sql"
   loop:
       - db/app-user.sql
       - db/schema.sql
