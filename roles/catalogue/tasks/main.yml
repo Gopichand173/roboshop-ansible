@@ -1,24 +1,23 @@
-#source common.sh
-#component=catalogue
-#NODEJS
-#
-#dnf install mongodb-mongosh -y
-#mongosh --host mongodb-dev.gdevops72.com </app/db/master-data.js
 
-- name: load nodejs
+#- name: load nodejs
+#  ansible.builtin.import_role:
+#    name: common
+#    tasks_from: nodejs
+#
+#- name: copy mongodb repo file
+#  ansible.builtin.template:
+#    src: mongo.repo
+#    dest: /etc/yum.repos.d/mongo.repo
+#
+#- name: Install mongodb
+#  ansible.builtin.dnf:
+#    name: mongodb-mongosh
+#    state: installed
+#
+#- name: Load Schema
+#  ansible.builtin.shell: mongosh --host mongodb-dev.gdevops72.com </app/db/master-data.js
+
+- name: import nodejs
   ansible.builtin.import_role:
     name: common
-    tasks_from: nodejs
-
-- name: copy mongodb repo file
-  ansible.builtin.template:
-    src: mongo.repo
-    dest: /etc/yum.repos.d/mongo.repo
-
-- name: Install mongodb
-  ansible.builtin.dnf:
-    name: mongodb-mongosh
-    state: installed
-
-- name: Load Schema
-  ansible.builtin.shell: mongosh --host mongodb-dev.gdevops72.com </app/db/master-data.js
+    tasks_from: docker
