@@ -51,9 +51,9 @@
       DB_PASS: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/shipping:DB_PASS', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
       SCHEMA_FILE: "db/{{ item }}.sql"
   loop:
-      - db/app-user.sql
-      - db/schema.sql
-      - db/master-data.sql
+      - app-user
+      - schema
+      - master-data
 
 
 
