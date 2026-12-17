@@ -55,8 +55,8 @@
       USER_PORT: "8080"
       CART_HOST: cart-dev.gdevops72.com
       CART_PORT: "8080"
-      SHIPPING_HOST: shipping--dev.gdevops72.com
+      SHIPPING_HOST: shipping-dev.gdevops72.com
       SHIPPING_PORT: "8080"
-      PAYMENT_HOST: payment--dev.gdevops72.com
+      PAYMENT_HOST: payment-dev.gdevops72.com
       PAYMENT_PORT: "8080"
 
