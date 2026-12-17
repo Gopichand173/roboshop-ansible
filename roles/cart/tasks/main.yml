@@ -19,7 +19,7 @@
     ports:
       - "8080:8080"
     env:
-      CATALOGUE_HOST: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/catalogue:CATALOGUE_HOST', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
-      CATALOGUE_PORT: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/catalogue:CATALOGUE_PORT', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
-      REDIS_HOST: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/catalogue:REDIS_HOST', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+      CATALOGUE_HOST: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/cart:CATALOGUE_HOST', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+      CATALOGUE_PORT: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/cart:CATALOGUE_PORT', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
+      REDIS_HOST: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-' ~ env ~ '/data/cart:REDIS_HOST', url='http://vault-internal.gdevops72.com:8200', token=token) }}"
 
